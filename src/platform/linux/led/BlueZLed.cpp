@@ -398,8 +398,8 @@ bool BlueZLed::write(bj::RGB color, int maxChannel) {
     DBusConnection* connection = systemBus();
     if (!connection) return false;
     const auto packet = bj::colorPacket(color, maxChannel);
-    bool written = writeGattValue(connection, characteristicPath, packet, "command", 800);
-    if (!written) written = writeGattValue(connection, characteristicPath, packet, "request", 1400);
+    bool written = writeGattValue(connection, characteristicPath, packet, "request", 1400);
+    if (!written) written = writeGattValue(connection, characteristicPath, packet, "command", 800);
     if (!written) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (characteristicPath_ == characteristicPath) ready_ = false;

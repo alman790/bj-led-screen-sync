@@ -49,11 +49,13 @@
     if (![self isReady]) return;
     std::array<uint8_t, 8> packet = bj::colorPacket(color, maxChannel);
     NSData* data = [NSData dataWithBytes:packet.data() length:packet.size()];
+    const BOOL supportsWriteWithResponse = writeCharacteristic_.properties & CBCharacteristicPropertyWrite;
     const BOOL supportsWriteWithoutResponse = writeCharacteristic_.properties & CBCharacteristicPropertyWriteWithoutResponse;
-    if (supportsWriteWithoutResponse && !connected_.canSendWriteWithoutResponse) return;
-    CBCharacteristicWriteType type = supportsWriteWithoutResponse
-        ? CBCharacteristicWriteWithoutResponse
-        : CBCharacteristicWriteWithResponse;
+    CBCharacteristicWriteType type = CBCharacteristicWriteWithResponse;
+    if (!supportsWriteWithResponse) {
+        if (!supportsWriteWithoutResponse || !connected_.canSendWriteWithoutResponse) return;
+        type = CBCharacteristicWriteWithoutResponse;
+    }
     [connected_ writeValue:data forCharacteristic:writeCharacteristic_ type:type];
 }
 

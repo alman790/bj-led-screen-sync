@@ -657,12 +657,12 @@ bool WinBleLed::write(bj::RGB color, int maxChannel) {
                 return writer.DetachBuffer();
             };
             try {
-                written = writeWinrtWithTimeout(winrtCharacteristic, makeBuffer(), gatt::GattWriteOption::WriteWithoutResponse, std::chrono::milliseconds(1000));
+                written = writeWinrtWithTimeout(winrtCharacteristic, makeBuffer(), gatt::GattWriteOption::WriteWithResponse, std::chrono::milliseconds(1500));
             } catch (...) {
                 written = false;
             }
             if (!written) {
-                written = writeWinrtWithTimeout(winrtCharacteristic, makeBuffer(), gatt::GattWriteOption::WriteWithResponse, std::chrono::milliseconds(1500));
+                written = writeWinrtWithTimeout(winrtCharacteristic, makeBuffer(), gatt::GattWriteOption::WriteWithoutResponse, std::chrono::milliseconds(1000));
             }
         } catch (const winrt::hresult_error&) {
             written = false;
